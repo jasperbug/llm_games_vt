@@ -1,0 +1,10 @@
+attachment:
+  anxiety: 0.5
+  avoidance: 0.3
+
+personality:
+  neuroticism: 0.5
+  extraversion: 0.5
+  openness: 0.5
+  agreeableness: 0.5
+  conscientiousness: 0.5

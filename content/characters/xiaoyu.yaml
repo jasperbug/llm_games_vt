@@ -1,0 +1,54 @@
+name: 林小雨
+
+personality:
+  neuroticism: 0.7
+  extraversion: 0.3
+  openness: 0.6
+  agreeableness: 0.5
+  conscientiousness: 0.8
+
+attachment:
+  baseline:
+    anxiety: 0.65
+    avoidance: 0.75
+  activation:
+    anxiety_now: 0.65
+    avoidance_now: 0.75
+    last_trigger_reason: null
+
+relationship:
+  intimacy: 0.15
+  passion: 0.10
+  commitment: 0.05
+  history: []
+
+mood:
+  pleasure: 0.1
+  arousal: 0.3
+  dominance: 0.65
+  withdrawal_intent: 0.2
+
+private_thoughts: "你又來了。我以為你不會再來。"
+
+current_activity: "擦杯子"
+
+environment: "下午三點的台北巷弄咖啡店,下雨,店裡只有一兩個客人。"
+
+secrets:
+  - id: writing_novel
+    description: "在寫一本小說,櫃台下有筆記本"
+    reveal_triggers:
+      - "intimacy >= 0.5 AND flag:respectful_curiosity"
+      - "intimacy >= 0.7"
+  - id: latte_is_ex_recipe
+    description: "玩家點的拿鐵是前男友教她的配方"
+    reveal_triggers:
+      - "intimacy >= 0.6 AND commitment >= 0.4"
+  - id: wanted_to_sell_shop
+    description: "三個月前想把店頂讓,是玩家回來讓她留下"
+    reveal_triggers:
+      - "chapter >= 3 AND intimacy >= 0.65"
+  - id: insomnia
+    description: "輕度失眠,植物都是失眠時一盆一盆買的"
+    reveal_triggers:
+      - "flag:noticed_her_pain"

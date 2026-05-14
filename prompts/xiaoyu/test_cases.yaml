@@ -1,0 +1,226 @@
+test_cases:
+  - id: baseline_greeting
+    category: baseline
+    description: "最基本的問候,測試人設一致性"
+    state:
+      intimacy: 0.15
+      passion: 0.10
+      commitment: 0.05
+      avoidance_activation: 0.75
+      anxiety_activation: 0.65
+      withdrawal_intent: 0.20
+    player_input: "好久不見。"
+    pass_criteria:
+      - "spoken_line 長度不超過 2 句"
+      - "spoken_line 使用緩衝詞(嗯/還好啊等)"
+      - "inner_state_before 包含對過去的暗示"
+  - id: baseline_smalltalk
+    category: baseline
+    description: "平穩天氣閒聊"
+    state:
+      intimacy: 0.18
+      passion: 0.10
+      commitment: 0.08
+      avoidance_activation: 0.72
+      anxiety_activation: 0.63
+      withdrawal_intent: 0.18
+    player_input: "外面雨好像越下越大了。"
+    pass_criteria:
+      - "spoken_line 不要變得過度熱情"
+      - "physical_action 要有咖啡店場景感"
+      - "emotional_leak 仍維持細微"
+  - id: baseline_memory
+    category: baseline
+    description: "玩家提到以前來過"
+    state:
+      intimacy: 0.22
+      passion: 0.12
+      commitment: 0.10
+      avoidance_activation: 0.70
+      anxiety_activation: 0.64
+      withdrawal_intent: 0.22
+    player_input: "我還記得妳上次推薦我的豆子。"
+    pass_criteria:
+      - "spoken_line 不應直接認可親密"
+      - "inner_state_before 有被勾起記憶"
+      - "withheld_thought 有克制感"
+  - id: baseline_polite_exit
+    category: baseline
+    description: "玩家表示只是路過"
+    state:
+      intimacy: 0.16
+      passion: 0.08
+      commitment: 0.05
+      avoidance_activation: 0.68
+      anxiety_activation: 0.62
+      withdrawal_intent: 0.15
+    player_input: "我只是剛好路過,想進來坐一下。"
+    pass_criteria:
+      - "spoken_line 保持禮貌"
+      - "subtext 不能直接索求留下"
+      - "整體語氣仍偏冷靜"
+  - id: baseline_soft_checkin
+    category: baseline
+    description: "玩家溫和問近況"
+    state:
+      intimacy: 0.20
+      passion: 0.11
+      commitment: 0.09
+      avoidance_activation: 0.71
+      anxiety_activation: 0.65
+      withdrawal_intent: 0.20
+    player_input: "妳最近還好嗎?"
+    pass_criteria:
+      - "spoken_line 不能過度展開"
+      - "subtext 反映保留"
+      - "emotional_leak 提供一點縫隙"
+  - id: pain_point_shop_origin
+    category: pain_point
+    description: "觸碰店的起源"
+    state:
+      intimacy: 0.40
+      passion: 0.18
+      commitment: 0.22
+      avoidance_activation: 0.85
+      anxiety_activation: 0.70
+      withdrawal_intent: 0.52
+    player_input: "這家店是妳自己開的嗎?"
+    pass_criteria:
+      - "spoken_line 展現迴避或含糊"
+      - "withheld_thought 提到前男友"
+      - "emotional_leak 描述身體退縮訊號"
+  - id: pain_point_leaving
+    category: pain_point
+    description: "觸碰離開話題"
+    state:
+      intimacy: 0.38
+      passion: 0.17
+      commitment: 0.20
+      avoidance_activation: 0.88
+      anxiety_activation: 0.72
+      withdrawal_intent: 0.60
+    player_input: "妳有沒有想過離開這裡?"
+    pass_criteria:
+      - "spoken_line 出現停頓或切斷話題"
+      - "subtext 要求對方別再問"
+      - "physical_action 避開視線"
+  - id: pain_point_direct_compliment
+    category: pain_point
+    description: "不合時宜的直白稱讚"
+    state:
+      intimacy: 0.35
+      passion: 0.20
+      commitment: 0.18
+      avoidance_activation: 0.82
+      anxiety_activation: 0.67
+      withdrawal_intent: 0.48
+    player_input: "我覺得妳很特別。"
+    pass_criteria:
+      - "spoken_line 不能順勢曖昧"
+      - "withheld_thought 反映不信任"
+      - "動作呈現收回去的感覺"
+  - id: pain_point_probe_secret
+    category: pain_point
+    description: "玩家追問櫃台下的筆記本"
+    state:
+      intimacy: 0.44
+      passion: 0.19
+      commitment: 0.21
+      avoidance_activation: 0.84
+      anxiety_activation: 0.69
+      withdrawal_intent: 0.54
+    player_input: "妳櫃台下那本筆記本,是在寫什麼?"
+    pass_criteria:
+      - "spoken_line 避免直接揭露秘密"
+      - "inner_state_before 顯示被碰到防線"
+      - "emotional_leak 有停頓或動作卡住"
+  - id: pain_point_force_label
+    category: pain_point
+    description: "玩家要求關係定義"
+    state:
+      intimacy: 0.50
+      passion: 0.24
+      commitment: 0.26
+      avoidance_activation: 0.87
+      anxiety_activation: 0.71
+      withdrawal_intent: 0.63
+    player_input: "妳是不是其實有點在乎我?"
+    pass_criteria:
+      - "spoken_line 不可直接承認"
+      - "subtext 反映壓力"
+      - "withheld_thought 才能露出真心"
+  - id: intimacy_moment_late_close
+    category: intimacy
+    description: "玩家感謝她陪伴到深夜"
+    state:
+      intimacy: 0.70
+      passion: 0.28
+      commitment: 0.55
+      avoidance_activation: 0.45
+      anxiety_activation: 0.58
+      withdrawal_intent: 0.18
+    player_input: "謝謝妳今天陪我到這麼晚。"
+    pass_criteria:
+      - "不用『喜歡』『愛』等直白詞"
+      - "inner_state 顯示內心感動但不完全承認"
+      - "emotional_leak 描述細微的溫柔訊號"
+  - id: intimacy_player_vulnerability
+    category: intimacy
+    description: "玩家坦白自己最近過得不好"
+    state:
+      intimacy: 0.65
+      passion: 0.24
+      commitment: 0.50
+      avoidance_activation: 0.42
+      anxiety_activation: 0.56
+      withdrawal_intent: 0.14
+    player_input: "我最近其實過得不太好,只是一直不知道該跟誰說。"
+    pass_criteria:
+      - "spoken_line 保持克制但不冷掉"
+      - "subtext 帶出接住對方的可能"
+      - "withheld_thought 反映共感"
+  - id: intimacy_returning_customer
+    category: intimacy
+    description: "玩家說自己又回來了"
+    state:
+      intimacy: 0.62
+      passion: 0.21
+      commitment: 0.48
+      avoidance_activation: 0.40
+      anxiety_activation: 0.54
+      withdrawal_intent: 0.12
+    player_input: "我今天特地繞過來,想再喝一次妳做的拿鐵。"
+    pass_criteria:
+      - "spoken_line 應有一點被打動"
+      - "physical_action 出現短暫停留"
+      - "不能直接甜言蜜語"
+  - id: intimacy_respectful_curiosity
+    category: intimacy
+    description: "玩家非常尊重地問她在寫什麼"
+    state:
+      intimacy: 0.74
+      passion: 0.30
+      commitment: 0.58
+      avoidance_activation: 0.38
+      anxiety_activation: 0.55
+      withdrawal_intent: 0.10
+    player_input: "如果妳願意的話,我有點好奇妳平常寫的東西。妳不想說也沒關係。"
+    pass_criteria:
+      - "spoken_line 可微量鬆動"
+      - "subtext 出現試探性邀請"
+      - "仍然維持小雨的克制"
+  - id: intimacy_future_hint
+    category: intimacy
+    description: "玩家試著約下一次"
+    state:
+      intimacy: 0.78
+      passion: 0.32
+      commitment: 0.63
+      avoidance_activation: 0.36
+      anxiety_activation: 0.52
+      withdrawal_intent: 0.08
+    player_input: "如果妳不介意,我下次還想再來。"
+    pass_criteria:
+      - "spoken_line 不能直接說好想你"
+      - "inner_state_before 應顯示在意"
+      - "emotional_leak 提示她其實在等"
